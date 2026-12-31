@@ -51,6 +51,10 @@ tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "ti
 wire_weaver = { workspace = true }
 wire_weaver_server = { workspace = true }
 
+[[example]]
+name = "greet"
+required-features = ["accept"]
+
 [[test]]
 name = "it"
 required-features = ["accept"]
