@@ -1,0 +1,9 @@
+# spirit_level configuration: https://github.com/romixlab/spirit_level (book: configuration)
+extends = ["small-workspace", "ai"]
+
+[map-file]
+path = "layers.toml"
+
+[lints.no-sys-crates]
+allow = ["cc", "ring", "wasm-bindgen-shared"]
+reason = "ring is rustls's crypto provider and compiles C with cc, blake3 of iroh's tree does too, wasm-bindgen-shared links nothing; AGENTS.md, Dependencies"

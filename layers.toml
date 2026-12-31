@@ -1,0 +1,15 @@
+# The crate map: the layer of each crate, and the layers it may depend on. spirit_level checks it.
+
+[layers.api]
+desc = "API contracts: types and traits only"
+allow = ["api"]
+
+[layers.service]
+desc = "Services and clients of an API, on any transport"
+allow = ["api", "service"]
+
+[crates.greeter_api]
+layer = "api"
+
+[crates.greeter]
+layer = "service"

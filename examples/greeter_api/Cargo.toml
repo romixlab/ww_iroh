@@ -1,0 +1,26 @@
+[package]
+name = "greeter_api"
+description = "The API of the greeter example: a greeting, and the key a call came from"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[package.metadata.wire_weaver]
+wire = "w1.0"
+
+[features]
+default = ["local"]
+# std instead of no_std, with owned types
+std = ["wire_weaver/std", "ww_api/std"]
+# the API as an async Rust trait, `Greeter`
+local = ["std", "wire_weaver/promise"]
+
+[dependencies]
+wire_weaver = { workspace = true }
+ww_api = { workspace = true }
+
+[lints]
+workspace = true
