@@ -1,0 +1,21 @@
+[package]
+name = "greeter"
+description = "The greeter example: its service and its client, on any transport"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+anyhow = { workspace = true }
+greeter_api = { workspace = true }
+wire_weaver = { workspace = true, features = ["std"] }
+wire_weaver_client = { workspace = true, features = ["byte_stream", "in_process"] }
+wire_weaver_server = { workspace = true }
+ww_client_server = { workspace = true, features = ["std"] }
+ww_device = { workspace = true }
+
+[lints]
+workspace = true
