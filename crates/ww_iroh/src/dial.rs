@@ -110,7 +110,6 @@ impl Dialler {
     /// An opener for a WireWeaver client: each stream it opens is the only one of a new connection to `address`.
     ///
     /// A client that reconnects dials again with it. [`Connected::opener`] puts many streams on one connection.
-    #[cfg(not(target_family = "wasm"))]
     #[must_use]
     pub fn opener(&self, address: impl Into<EndpointAddr>) -> wire_weaver_client::StreamOpener {
         let (dialler, address) = (self.clone(), address.into());
@@ -170,7 +169,6 @@ impl Connected {
     /// An opener for WireWeaver clients: each stream it opens is a new stream of this connection.
     ///
     /// It opens none once the connection ended; [`Dialler::opener`] dials again.
-    #[cfg(not(target_family = "wasm"))]
     #[must_use]
     pub fn opener(&self) -> wire_weaver_client::StreamOpener {
         let connected = self.clone();

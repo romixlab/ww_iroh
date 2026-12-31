@@ -11,3 +11,4 @@
 - Every refusal has the same close code, text and earliest time (GATE-3).
 - `Bounds` limits connections, unproven connections, streams, message size and idle time, each with a default (LIMIT-1 to LIMIT-6).
 - The dialling side builds for `wasm32-unknown-unknown` without default features (WEB-1).
+- `Dialler::opener` and `Connected::opener` build for `wasm32-unknown-unknown`, for WireWeaver clients in the browser (WEB-2).

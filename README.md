@@ -37,7 +37,7 @@ The whole program is [`greet.rs`](crates/ww_iroh/examples/greet.rs). Run it with
 - A gate that fails, panics, or does not answer in time refuses. Every refusal looks the same to the peer.
 - Connections, unproven connections, streams, message size, and idle time have limits. Each limit is a setting with a default.
 - The program can end a guest at once, together with its streams.
-- The dialling side builds for `wasm32-unknown-unknown` with `default-features = false`. A WireWeaver client does not run on it in the browser yet, see `WEB-2` in [FEATURES.md](FEATURES.md).
+- The dialling side builds for `wasm32-unknown-unknown` with `default-features = false`. A WireWeaver client takes its openers there too. No test runs in a real browser yet, see `WEB-3` in [FEATURES.md](FEATURES.md).
 
 The documentation of the crate describes the limits and what a flood of connections can still do.
 

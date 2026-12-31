@@ -34,5 +34,5 @@ Each is a field of `Bounds` with a named default, and has a test in the module `
 ## The browser (`WEB`)
 
 - ✅ **WEB-1 The dialling side builds for `wasm32-unknown-unknown`**: with `default-features = false`. CI job `just wasm`.
-- ⛔ **WEB-2 Openers for WireWeaver clients in the browser**: `Dialler::opener` and `Connected::opener` are left out there, `Connected::stream` is not. Blocked on `wire_weaver_client`, whose feature `byte_stream` has to build for wasm.
+- ✅ **WEB-2 Openers for WireWeaver clients in the browser**: `Dialler::opener` and `Connected::opener` build there and are the same as elsewhere. CI job `just wasm`; no test runs them in a browser (WEB-3).
 - 📋 **WEB-3 A test in a real browser**: a page dials an endpoint through a relay on the same host.

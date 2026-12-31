@@ -35,13 +35,13 @@ tokio = { workspace = true }
 # iroh's streams as futures-io ones, which wire_weaver takes; the tokens that end a connection
 tokio-util = { workspace = true, features = ["compat"] }
 wire_weaver = { workspace = true, features = ["std"], optional = true }
+wire_weaver_client = { workspace = true, features = ["byte_stream"] }
 wire_weaver_server = { workspace = true, optional = true }
 ww_device = { workspace = true, optional = true }
 
-# the client's byte streams do not build for a browser yet (WEB-2)
+# the timer of a dial: tokio has none in a browser
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 tokio = { workspace = true, features = ["time"] }
-wire_weaver_client = { workspace = true, features = ["byte_stream"] }
 
 [dev-dependencies]
 exact_units = { workspace = true }
