@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["examples/greeter", "examples/greeter_api"]
+members = ["crates/ww_iroh", "examples/greeter", "examples/greeter_api"]
 
 [workspace.package]
 version = "0.1.0"
@@ -12,7 +12,16 @@ repository = "https://github.com/romixlab/ww_iroh"
 [workspace.dependencies]
 # the error wire_weaver_client connects with
 anyhow = { version = "1.0", default-features = false }
+# typed byte counts of the bounds, the ones wire_weaver uses
+exact_units = { git = "https://github.com/romixlab/exact_units", default-features = false, features = ["information"] }
+futures-util = { version = "0.3", default-features = false }
+greeter = { path = "examples/greeter" }
 greeter_api = { path = "examples/greeter_api" }
+# QUIC between public keys. Without its defaults: no port mapping, no metrics, no post-quantum key exchange
+iroh = { version = "1.7.0", default-features = false, features = ["tls-ring"] }
+subtle = { version = "2.6", default-features = false }
+tokio = { version = "1.54", default-features = false }
+tokio-util = { version = "0.7", default-features = false }
 wire_weaver = { git = "https://github.com/vhrdtech/wire_weaver", default-features = false }
 wire_weaver_client = { git = "https://github.com/vhrdtech/wire_weaver", default-features = false }
 wire_weaver_server = { git = "https://github.com/vhrdtech/wire_weaver", default-features = false }

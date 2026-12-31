@@ -1,0 +1,23 @@
+[package]
+name = "ww_iroh"
+description = "WireWeaver APIs over iroh: a gate the program gives, bounds on what a peer may take, and a dialler that builds for the browser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+iroh = { workspace = true }
+tokio = { workspace = true }
+# iroh's streams as futures-io ones, which wire_weaver takes; the tokens that end a connection
+tokio-util = { workspace = true, features = ["compat"] }
+
+# the client's byte streams do not build for a browser yet (WEB-2)
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+tokio = { workspace = true, features = ["time"] }
+wire_weaver_client = { workspace = true, features = ["byte_stream"] }
+
+[lints]
+workspace = true

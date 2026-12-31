@@ -8,8 +8,15 @@ allow = ["api"]
 desc = "Services and clients of an API, on any transport"
 allow = ["api", "service"]
 
+[layers.link]
+desc = "The transport: ww_iroh"
+allow = ["link"]
+
 [crates.greeter_api]
 layer = "api"
 
 [crates.greeter]
 layer = "service"
+
+[crates.ww_iroh]
+layer = "link"
