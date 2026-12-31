@@ -28,6 +28,12 @@ pub struct LinkStream {
 enum Held {
     /// The dialled connection, which closes after its last stream.
     Dialled { _connection: Arc<Dialled> },
+    /// The stream's place among the open ones of its connection, and the one among those waiting for their opening.
+    #[cfg(feature = "accept")]
+    Accepted {
+        _open: crate::accept::OpenStream,
+        opening: Option<tokio::sync::OwnedSemaphorePermit>,
+    },
 }
 
 impl LinkStream {
@@ -42,10 +48,30 @@ impl LinkStream {
         .compat()
     }
 
+    #[cfg(feature = "accept")]
+    pub(crate) fn accepted(
+        send: SendStream,
+        recv: RecvStream,
+        open: crate::accept::OpenStream,
+        opening: tokio::sync::OwnedSemaphorePermit,
+    ) -> Stream {
+        Self {
+            send,
+            recv,
+            held: Held::Accepted {
+                _open: open,
+                opening: Some(opening),
+            },
+        }
+        .compat()
+    }
+
     /// The server answered: the stream no longer waits for its opening.
     fn answered(&mut self) {
         match &mut self.held {
             Held::Dialled { .. } => {}
+            #[cfg(feature = "accept")]
+            Held::Accepted { opening, .. } => *opening = None,
         }
     }
 }

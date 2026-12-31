@@ -8,16 +8,52 @@ license.workspace = true
 repository.workspace = true
 publish = false
 
+[features]
+default = ["accept"]
+# the accepting side: the gate, its bounds and the listener for wire_weaver_server; off for a program that only dials,
+# such as a browser page
+accept = [
+    "dep:exact_units",
+    "dep:futures-util",
+    "dep:subtle",
+    "dep:wire_weaver",
+    "dep:wire_weaver_server",
+    "dep:ww_device",
+    "tokio-util/rt",
+    "tokio/macros",
+    "tokio/rt",
+    "tokio/sync",
+    "tokio/time",
+]
+
 [dependencies]
+exact_units = { workspace = true, optional = true }
+futures-util = { workspace = true, features = ["std"], optional = true }
 iroh = { workspace = true }
+subtle = { workspace = true, optional = true }
 tokio = { workspace = true }
 # iroh's streams as futures-io ones, which wire_weaver takes; the tokens that end a connection
 tokio-util = { workspace = true, features = ["compat"] }
+wire_weaver = { workspace = true, features = ["std"], optional = true }
+wire_weaver_server = { workspace = true, optional = true }
+ww_device = { workspace = true, optional = true }
 
 # the client's byte streams do not build for a browser yet (WEB-2)
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 tokio = { workspace = true, features = ["time"] }
 wire_weaver_client = { workspace = true, features = ["byte_stream"] }
+
+[dev-dependencies]
+exact_units = { workspace = true }
+futures-util = { workspace = true }
+greeter = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"] }
+wire_weaver = { workspace = true }
+wire_weaver_server = { workspace = true }
+
+[[test]]
+name = "it"
+required-features = ["accept"]
 
 [lints]
 workspace = true

@@ -4356,10 +4356,17 @@ dependencies = [
 name = "ww_iroh"
 version = "0.1.0"
 dependencies = [
+ "exact_units",
+ "futures-util",
+ "greeter",
  "iroh",
+ "subtle",
  "tokio",
  "tokio-util",
+ "wire_weaver",
  "wire_weaver_client",
+ "wire_weaver_server",
+ "ww_device",
 ]
 
 [[package]]
